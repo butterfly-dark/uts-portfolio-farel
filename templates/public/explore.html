@@ -1,0 +1,161 @@
+{% extends 'base.html' %}
+{% block title %}Explore - Farel Eferdi{% endblock %}
+
+{% block nav %}
+<nav class="nav-public anim-nav">
+  <div class="nav-left">
+    <a href="{{ url_for('index') }}" class="btn-outline-red" style="text-decoration: none; padding: 0.4rem 1rem; border-radius: 4px;">
+      <i class="bi bi-arrow-left"></i> Back to Home
+    </a>
+  </div>
+  
+  <!-- TOMBOL ADMIN LOGIN DI KANAN ATAS -->
+  <div class="nav-right" style="display: flex; align-items: center; gap: 15px; max-width: none;">
+    <span class="text-white fw-bold d-none d-md-inline" style="letter-spacing: 2px;">MY PORTFOLIO</span>
+    <a href="{{ url_for('login') }}" class="btn-red" style="padding: 0.6rem 1.2rem; font-size: 0.8rem; border-radius: 4px; text-decoration: none;">
+      <i class="bi bi-lock-fill"></i> Admin Login
+    </a>
+  </div>
+</nav>
+{% endblock %}
+
+{% block content %}
+<div class="explore-page">
+  <div class="spotlight-top anim-fade-slow"></div>
+  <div class="light-rays anim-fade-slow"></div>
+  <div class="grain-overlay"></div>
+
+  <div class="explore-container">
+    
+    <!-- HEADER EXPLORE -->
+    <div class="explore-header reveal">
+      <h1 class="explore-title">EXPLORE<br><span class="text-red">MY WORK</span></h1>
+      <p class="explore-desc">A curated collection of my projects, skills, and professional journey.</p>
+    </div>
+
+    <!-- PROJECTS SECTION -->
+    <section class="luxury-section reveal">
+      <div class="section-head">
+        <h2>SELECTED PROJECTS</h2>
+        <span class="line"></span>
+      </div>
+      <div class="row g-4">
+        {% for p in projects[:3] %}
+        <div class="col-md-4">
+          <div class="project-card">
+            <div class="project-num">{{ '%02d' % (loop.index) }}</div>
+            {% if p.image_url %}<img src="{{ p.image_url }}" alt="{{ p.title }}">{% endif %}
+            <div class="project-info">
+              <h3>{{ p.title }}</h3>
+              <small>{{ p.tech_stack }}</small>
+              {% if p.url %}<a href="{{ p.url }}" target="_blank">View Project <i class="bi bi-arrow-up-right"></i></a>{% endif %}
+            </div>
+          </div>
+        </div>
+        {% else %}
+        <p class="text-muted">Belum ada proyek. Tambah dari dashboard admin.</p>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- SKILLS & PROCESS SECTION -->
+    <div class="row g-4 mt-2">
+      <div class="col-lg-5">
+        <div class="luxury-section glass-card reveal">
+          <h2 class="section-title">EDUCATION</h2>
+          {% for ed in educations %}
+          <div class="edu-item">
+            <div>
+              <strong>{{ ed.school }}</strong>
+              <p>{{ ed.degree }}</p>
+            </div>
+            <span class="year">{{ ed.year }}</span>
+          </div>
+          {% else %}<p class="text-muted small">Belum ada data.</p>{% endfor %}
+
+          <h2 class="section-title mt-5">SKILLS</h2>
+          <div class="skill-tags">
+            {% for s in skills %}
+              <span class="skill-tag" style="--level: {{ s.level }}%">{{ s.name }}</span>
+            {% else %}<p class="text-muted small">Belum ada skill.</p>{% endfor %}
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <div class="luxury-section glass-card reveal" style="transition-delay: 0.2s;">
+          <h2 class="section-title">WORK PROCESS</h2>
+          <div class="process-list">
+            <div class="process-item"><span class="p-num">01</span><i class="bi bi-search"></i><div><strong>DISCOVER</strong><p>Understanding goals, audience, and project requirements.</p></div></div>
+            <div class="process-item"><span class="p-num">02</span><i class="bi bi-lightbulb"></i><div><strong>CREATE</strong><p>Planning, wireframing, and creating the right concept.</p></div></div>
+            <div class="process-item"><span class="p-num">03</span><i class="bi bi-pencil"></i><div><strong>DESIGN</strong><p>Crafting visual design with focus on user experience.</p></div></div>
+            <div class="process-item"><span class="p-num">04</span><i class="bi bi-code-slash"></i><div><strong>DEVELOP</strong><p>Building fast, responsive, high-performing websites.</p></div></div>
+            <div class="process-item"><span class="p-num">05</span><i class="bi bi-send"></i><div><strong>DELIVER</strong><p>Testing, optimizing, and launching with perfection.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXPERIENCE SECTION -->
+    <section class="luxury-section glass-card reveal mt-4">
+      <h2 class="section-title">EXPERIENCE</h2>
+      <div class="exp-grid">
+        {% for e in experiences %}
+        <div class="exp-card">
+          <span class="year">{{ e.start_date }} — {{ e.end_date or 'Now' }}</span>
+          <h3>{{ e.position }}</h3>
+          <h4>{{ e.company }}</h4>
+          <p>{{ e.description }}</p>
+        </div>
+        {% else %}<p class="text-muted">Belum ada pengalaman.</p>{% endfor %}
+      </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="luxury-section cta-section reveal mt-4">
+      <div class="text-center w-100">
+        <h2 class="cta-title">LET'S WORK<br>TOGETHER <span class="star">✦</span></h2>
+        <p class="mb-4">I'm currently open for new projects and collaborations.</p>
+        <!-- OTOMATIS AMBIL EMAIL DARI DATABASE -->
+        {% if profile and profile.email %}
+        <a href="mailto:{{ profile.email }}" class="btn-dark">Get in Touch <i class="bi bi-arrow-right"></i></a>
+        {% endif %}
+      </div>
+    </section>
+
+  </div>
+
+  <!-- FOOTER OTOMATIS AMBIL DATA DARI DATABASE -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4">
+          <p><i class="bi bi-envelope"></i> {{ profile.email if profile else '-' }}</p>
+          <p><i class="bi bi-telephone"></i> {{ profile.phone if profile else '-' }}</p>
+        </div>
+        <div class="col-md-4">
+          <p><i class="bi bi-geo-alt"></i> {{ profile.location if profile else '-' }}</p>
+          <p class="text-muted small">© {{ profile.name if profile else 'Farel Eferdi' }} — Made with Flask</p>
+        </div>
+        <div class="col-md-4 text-end">
+          <a href="{{ url_for('login') }}" class="admin-link"><i class="bi bi-lock"></i> Admin Login</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('active'); }
+      });
+    }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+    reveals.forEach(reveal => { observer.observe(reveal); });
+  });
+</script>
+{% endblock %}

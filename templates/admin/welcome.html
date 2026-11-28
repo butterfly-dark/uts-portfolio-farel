@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% block title %}Admin Console{% endblock %}
+
+{% block nav %}
+<nav class="nav-public anim-nav">
+  <div class="nav-left">
+    <span>ADMIN CONSOLE</span>
+    <small>CHOOSE DESTINATION</small>
+  </div>
+  <div class="nav-right">
+    <a href="{{ url_for('logout') }}" class="btn-outline-red" style="text-decoration: none; padding: 0.4rem 1rem;">
+      LOGOUT <i class="bi bi-box-arrow-right"></i>
+    </a>
+  </div>
+</nav>
+{% endblock %}
+
+{% block content %}
+<div class="admin-hub-page">
+  
+  <!-- TULISAN BERGERAK VERTIKAL (KIRI & KANAN) -->
+  <div class="vertical-marquee left-marquee">
+    <div class="marquee-inner-vertical">
+      <span>WELCOME • BACK • WELCOME • BACK • WELCOME • BACK • </span>
+      <span>WELCOME • BACK • WELCOME • BACK • WELCOME • BACK • </span>
+    </div>
+  </div>
+  
+  <div class="vertical-marquee right-marquee">
+    <div class="marquee-inner-vertical">
+      <span>CONSOLE • ADMIN • CONSOLE • ADMIN • CONSOLE • ADMIN • </span>
+      <span>CONSOLE • ADMIN • CONSOLE • ADMIN • CONSOLE • ADMIN • </span>
+    </div>
+  </div>
+
+  <div class="spotlight-top anim-fade-slow"></div>
+  <div class="grain-overlay"></div>
+
+  <div class="hub-content">
+    <!-- HEADER -->
+    <div class="hub-header anim-luxury">
+      <p class="hello" style="font-size: 2rem;">Welcome back,</p>
+      <h1 class="hero-name" style="font-size: clamp(3rem, 6vw, 5rem);">{{ profile.name if profile else 'Admin' }}</h1>
+      <p class="hub-sub">Select a module to manage</p>
+    </div>
+
+    <!-- GRID KARTU MELAYANG -->
+    <div class="hub-grid">
+      
+      <!-- KARTU 1: PROFILE -->
+      <a href="{{ url_for('admin_profile') }}" class="hub-card float-delay-1">
+        <div class="hub-icon"><i class="bi bi-person-badge"></i></div>
+        <h3>Profile</h3>
+        <p>Edit personal info & photo</p>
+        <span class="hub-arrow"><i class="bi bi-arrow-right"></i></span>
+      </a>
+
+      <!-- KARTU 2: SKILLS -->
+      <a href="{{ url_for('admin_skills') }}" class="hub-card float-delay-2">
+        <div class="hub-icon"><i class="bi bi-stars"></i></div>
+        <h3>Skills</h3>
+        <p>Manage skill list & level</p>
+        <span class="hub-arrow"><i class="bi bi-arrow-right"></i></span>
+      </a>
+
+      <!-- KARTU 3: EXPERIENCE -->
+      <a href="{{ url_for('admin_experiences') }}" class="hub-card float-delay-3">
+        <div class="hub-icon"><i class="bi bi-briefcase"></i></div>
+        <h3>Experience</h3>
+        <p>Work history entries</p>
+        <span class="hub-arrow"><i class="bi bi-arrow-right"></i></span>
+      </a>
+
+      <!-- KARTU 4: PROJECTS -->
+      <a href="{{ url_for('admin_projects') }}" class="hub-card float-delay-1">
+        <div class="hub-icon"><i class="bi bi-kanban"></i></div>
+        <h3>Projects</h3>
+        <p>Portfolio project cards</p>
+        <span class="hub-arrow"><i class="bi bi-arrow-right"></i></span>
+      </a>
+
+      <!-- KARTU 5: EDUCATION -->
+      <a href="{{ url_for('admin_educations') }}" class="hub-card float-delay-2">
+        <div class="hub-icon"><i class="bi bi-mortarboard"></i></div>
+        <h3>Education</h3>
+        <p>Academic background</p>
+        <span class="hub-arrow"><i class="bi bi-arrow-right"></i></span>
+      </a>
+
+      <!-- KARTU 6: VIEW SITE -->
+      <a href="{{ url_for('index') }}" target="_blank" class="hub-card hub-card-ghost float-delay-3">
+        <div class="hub-icon"><i class="bi bi-eye"></i></div>
+        <h3>View Site</h3>
+        <p>See the public portfolio</p>
+        <span class="hub-arrow"><i class="bi bi-box-arrow-up-right"></i></span>
+      </a>
+
+    </div>
+  </div>
+</div>
+{% endblock %}

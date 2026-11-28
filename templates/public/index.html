@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+{% block title %}Farel Eferdi - Portfolio{% endblock %}
+
+{% block nav %}
+<nav class="nav-public anim-nav">
+  <div class="nav-left">
+    <span>WEB DEVELOPER</span>
+    <small>DIGITAL CREATOR</small>
+  </div>
+  <div class="nav-right">
+    <div class="marquee-track">
+      <div class="marquee-content">
+        <span class="pulse-dot"></span> AVAILABLE FOR FREELANCE &nbsp;&nbsp;&nbsp;
+      </div>
+    </div>
+  </div>
+</nav>
+{% endblock %}
+
+{% block content %}
+<section class="hero" style="min-height: calc(100vh - 70px);">
+  
+  <div class="hero-bg-marquee marquee-top">
+    <div class="marquee-inner">
+      <span>FAREL EFERDI • FAREL EFERDI • FAREL EFERDI • </span>
+      <span>FAREL EFERDI • FAREL EFERDI • FAREL EFERDI • </span>
+    </div>
+  </div>
+
+  <div class="hero-bg-marquee marquee-bottom">
+    <div class="marquee-inner">
+      <span>PORTFOLIO • PORTFOLIO • PORTFOLIO • PORTFOLIO • </span>
+      <span>PORTFOLIO • PORTFOLIO • PORTFOLIO • PORTFOLIO • </span>
+    </div>
+  </div>
+
+  <div class="spotlight-top anim-fade-slow"></div>
+  <div class="light-rays anim-fade-slow"></div>
+  <div class="grain-overlay"></div>
+
+  <div class="hero-container">
+    <div class="hero-left">
+      <p class="hello">Hello, I'm</p>
+      <h1 class="hero-name">FAREL<br>EFERDI</h1>
+      <h2 class="hero-title">FULL-STACK WEB DEVELOPER</h2>
+
+      <div class="hero-links">
+        <a href="{{ url_for('explore') }}" class="btn-red"><i class="bi bi-grid-fill"></i> Explore Portfolio</a>
+        
+        <button type="button" class="btn-outline-red" data-bs-toggle="modal" data-bs-target="#contactModal">
+          <i class="bi bi-envelope"></i> Contact Me
+        </button>
+      </div>
+    </div>
+
+    <div class="hero-center">
+      <div class="photo-backdrop anim-fade-slow delay-2"></div>
+      <img src="/static/img/foto-saya.jpg" alt="Farel Eferdi" class="hero-photo anim-cinematic-zoom">
+    </div>
+
+    <!-- STATISTIK DINAMIS -->
+    <div class="hero-stats anim-slide-in delay-4">
+      <div class="stat">
+        <span class="stat-num">{{ profile.years_experience if profile else 3 }}+</span>
+        <span class="stat-label">YEARS<br>EXPERIENCE</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">{{ projects|length }}+</span>
+        <span class="stat-label">PROJECTS<br>COMPLETED</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">{{ profile.clients_count if profile else 20 }}+</span>
+        <span class="stat-label">HAPPY<br>CLIENTS</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================== -->
+<!-- POP-UP MODAL CONTACT                       -->
+<!-- ========================================== -->
+<div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content custom-modal">
+      <div class="modal-header custom-modal-header">
+        <h5 class="modal-title" id="contactModalLabel">GET IN TOUCH</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body custom-modal-body">
+        
+        <div class="contact-item">
+          <i class="bi bi-envelope-fill"></i>
+          <span>{{ profile.email if profile else '-' }}</span>
+        </div>
+        
+        <div class="contact-item">
+          <i class="bi bi-telephone-fill"></i>
+          <span>{{ profile.phone if profile else '-' }}</span>
+        </div>
+        
+        <div class="contact-item">
+          <i class="bi bi-geo-alt-fill"></i>
+          <span>{{ profile.location if profile else '-' }}</span>
+        </div>
+        
+        <hr class="custom-hr">
+        
+        <div class="d-flex justify-content-center gap-3 mt-4">
+          {% if profile and profile.github %}
+          <a href="{{ profile.github }}" target="_blank" class="social-btn"><i class="bi bi-github"></i> GitHub</a>
+          {% endif %}
+          {% if profile and profile.linkedin %}
+          <a href="{{ profile.linkedin }}" target="_blank" class="social-btn"><i class="bi bi-linkedin"></i> LinkedIn</a>
+          {% endif %}
+        </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}Admin Console - Farel Eferdi{% endblock %}
+
+{% block nav %}
+<nav class="nav-public anim-nav">
+  <div class="nav-left" style="flex-direction: row; align-items: center; gap: 15px;">
+    <a href="{{ url_for('admin_welcome') }}" class="btn-outline-red" style="text-decoration: none; padding: 0.4rem 1rem;">
+      <i class="bi bi-arrow-left"></i> Console
+    </a>
+    <span style="font-size: 1.2rem;">MANAGE DATA</span>
+  </div>
+  <div class="nav-right">
+    <a href="{{ url_for('logout') }}" class="btn-outline-red" style="text-decoration: none; padding: 0.4rem 1rem;">
+      LOGOUT <i class="bi bi-box-arrow-right"></i>
+    </a>
+  </div>
+</nav>
+{% endblock %}
+
+{% block content %}
+<div class="admin-page-wrapper">
+  
+  <!-- TULISAN BERGERAK DI BACKGROUND ADMIN -->
+  <div class="admin-bg-marquee">
+    <div class="marquee-inner">
+      <span>ADMIN CONSOLE • MANAGE DATA • EDIT PORTFOLIO • ADMIN CONSOLE • MANAGE DATA • EDIT PORTFOLIO • </span>
+      <span>ADMIN CONSOLE • MANAGE DATA • EDIT PORTFOLIO • ADMIN CONSOLE • MANAGE DATA • EDIT PORTFOLIO • </span>
+    </div>
+  </div>
+
+  <div class="spotlight-top anim-fade-slow"></div>
+  <div class="grain-overlay"></div>
+
+  <!-- KOTAK KACA UNTUK FORM/TABEL -->
+  <div class="admin-glass-card anim-luxury">
+    <div class="admin-header">
+      <h1 class="admin-title">{% block page_title %}{% endblock %}</h1>
+    </div>
+    
+    <div class="admin-content">
+      {% block content_inner %}{% endblock %}
+    </div>
+  </div>
+
+</div>
+{% endblock %}
