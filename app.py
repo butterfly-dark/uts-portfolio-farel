@@ -11,6 +11,11 @@ app = Flask(__name__)
 app.config.from_object(Config)
 db.init_app(app)
 
+# --- TAMBAHAN UNTUK VERCEL: Memastikan koneksi ditutup setelah request ---
+@app.teardown_appcontext
+def shutdown_session(exception=None):
+    db.session.remove()
+
 def login_required(f):
     @wraps(f)
     def wrapper(*args, **kwargs):
