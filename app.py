@@ -7,7 +7,8 @@ from flask import (Flask, render_template, request, redirect,
 from config import Config
 from models import db, Profile, Skill, Experience, Project, Education
 
-app = Flask(__name__)
+# --- PERBAIKAN: Paksa Flask mencari template di folder 'templates' yang benar ---
+app = Flask(__name__, template_folder=os.path.join(os.path.dirname(os.path.abspath(__file__)), 'templates'))
 app.config.from_object(Config)
 db.init_app(app)
 
