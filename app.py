@@ -8,7 +8,6 @@ app = Flask(__name__)
 app.config.from_object(Config)
 db.init_app(app)
 
-
 def login_required(f):
     @wraps(f)
     def wrapper(*args, **kwargs):
@@ -18,13 +17,11 @@ def login_required(f):
         return f(*args, **kwargs)
     return wrapper
 
-
 @app.route('/')
 def index():
     return render_template('public/index.html', 
                            profile=Profile.query.first(),
                            projects=Project.query.all())
-
 
 @app.route('/explore')
 def explore():
@@ -34,7 +31,6 @@ def explore():
         experiences=Experience.query.order_by(Experience.id.desc()).all(),
         projects=Project.query.order_by(Project.id.desc()).all(),
         educations=Education.query.order_by(Education.id.desc()).all())
-
 
 @app.route('/login', methods=['GET', 'POST'])
 def login():
@@ -48,20 +44,17 @@ def login():
         flash('Username atau password salah.', 'danger')
     return render_template('admin/login.html')
 
-
 @app.route('/logout')
 def logout():
     session.clear()
     flash('Logout berhasil.', 'info')
     return redirect(url_for('index'))
 
-
 @app.route('/admin/welcome')
 @login_required
 def admin_welcome():
     profile = Profile.query.first()
     return render_template('admin/welcome.html', profile=profile)
-
 
 @app.route('/admin/profile', methods=['GET', 'POST'])
 @login_required
@@ -93,7 +86,6 @@ def admin_profile():
         flash('Profil berhasil diperbarui.', 'success')
         return redirect(url_for('admin_profile'))
     return render_template('admin/profile.html', profile=profile)
-
 
 @app.route('/admin/skills')
 @login_required
@@ -132,7 +124,6 @@ def admin_skills_delete(id):
     db.session.commit()
     flash('Skill dihapus.', 'info')
     return redirect(url_for('admin_skills'))
-
 
 @app.route('/admin/experiences')
 @login_required
@@ -175,7 +166,6 @@ def admin_experiences_delete(id):
     flash('Pengalaman dihapus.', 'info')
     return redirect(url_for('admin_experiences'))
 
-
 @app.route('/admin/projects')
 @login_required
 def admin_projects():
@@ -217,7 +207,6 @@ def admin_projects_delete(id):
     flash('Proyek dihapus.', 'info')
     return redirect(url_for('admin_projects'))
 
-
 @app.route('/admin/educations')
 @login_required
 def admin_educations():
@@ -256,7 +245,6 @@ def admin_educations_delete(id):
     db.session.commit()
     flash('Pendidikan dihapus.', 'info')
     return redirect(url_for('admin_educations'))
-
 
 # --- FUNGSI UNTUK BIKIN DATA DUMMY OTOMATIS ---
 def seed_if_empty():
@@ -297,10 +285,13 @@ def seed_if_empty():
         description="Fokus pada pengembangan web dan basis data."))
     db.session.commit()
 
-
+# --- INISIALISASI DATABASE SAAT APLIKASI DIMULAI ---
 with app.app_context():
-    db.create_all()
-    seed_if_empty() # <--- Ini manggil fungsi dummy-nya
+    try:
+        db.create_all()
+        seed_if_empty()
+    except Exception as e:
+        print(f"Error saat inisialisasi database: {e}")
 
 if __name__ == '__main__':
     app.run(debug=True)
